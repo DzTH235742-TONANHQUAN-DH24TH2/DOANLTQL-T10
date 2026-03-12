@@ -37,6 +37,7 @@
             button2 = new Button();
             btnThoat = new Button();
             panel1 = new Panel();
+            btnThongKe = new Button();
             btnHoaDon = new Button();
             panel2 = new Panel();
             label1 = new Label();
@@ -120,7 +121,7 @@
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
             btnThoat.ForeColor = SystemColors.ButtonHighlight;
-            btnThoat.Location = new Point(13, 421);
+            btnThoat.Location = new Point(10, 537);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(149, 34);
             btnThoat.TabIndex = 0;
@@ -131,6 +132,7 @@
             // panel1
             // 
             panel1.BackColor = Color.SteelBlue;
+            panel1.Controls.Add(btnThongKe);
             panel1.Controls.Add(btnHoaDon);
             panel1.Controls.Add(btnLoaiXe);
             panel1.Controls.Add(btnThoat);
@@ -140,9 +142,20 @@
             panel1.Dock = DockStyle.Left;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(181, 467);
+            panel1.Size = new Size(181, 583);
             panel1.TabIndex = 5;
-           
+            // 
+            // btnThongKe
+            // 
+            btnThongKe.BackColor = Color.LightCyan;
+            btnThongKe.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnThongKe.Location = new Point(10, 404);
+            btnThongKe.Name = "btnThongKe";
+            btnThongKe.Size = new Size(150, 34);
+            btnThongKe.TabIndex = 6;
+            btnThongKe.Text = "Thống Kê";
+            btnThongKe.UseVisualStyleBackColor = false;
+            btnThongKe.Click += btnThongKe_Click;
             // 
             // btnHoaDon
             // 
@@ -185,14 +198,14 @@
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(181, 79);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(703, 388);
+            pnlContent.Size = new Size(703, 504);
             pnlContent.TabIndex = 7;
             // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 467);
+            ClientSize = new Size(884, 583);
             Controls.Add(pnlContent);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -219,5 +232,6 @@
         private Label label1;
         private Panel pnlContent;
         private Button btnHoaDon;
+        private Button btnThongKe;
     }
 }
