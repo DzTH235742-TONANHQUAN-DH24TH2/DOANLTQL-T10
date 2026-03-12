@@ -37,10 +37,10 @@
             button2 = new Button();
             btnThoat = new Button();
             panel1 = new Panel();
+            btnHoaDon = new Button();
             panel2 = new Panel();
             label1 = new Label();
             pnlContent = new Panel();
-            btnHoaDon = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -142,6 +142,19 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(181, 467);
             panel1.TabIndex = 5;
+           
+            // 
+            // btnHoaDon
+            // 
+            btnHoaDon.BackColor = Color.LightCyan;
+            btnHoaDon.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnHoaDon.Location = new Point(10, 341);
+            btnHoaDon.Name = "btnHoaDon";
+            btnHoaDon.Size = new Size(150, 34);
+            btnHoaDon.TabIndex = 5;
+            btnHoaDon.Text = "Hóa Đơn";
+            btnHoaDon.UseVisualStyleBackColor = false;
+            btnHoaDon.Click += btnHoaDon_Click;
             // 
             // panel2
             // 
@@ -174,18 +187,6 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(703, 388);
             pnlContent.TabIndex = 7;
-            // 
-            // btnHoaDon
-            // 
-            btnHoaDon.BackColor = Color.LightCyan;
-            btnHoaDon.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnHoaDon.Location = new Point(10, 341);
-            btnHoaDon.Name = "btnHoaDon";
-            btnHoaDon.Size = new Size(150, 34);
-            btnHoaDon.TabIndex = 5;
-            btnHoaDon.Text = "Hóa Đơn";
-            btnHoaDon.UseVisualStyleBackColor = false;
-            btnHoaDon.Click += btnHoaDon_Click;
             // 
             // frmMain
             // 

@@ -59,5 +59,35 @@ namespace QuanLyCuaHangXeMayDien.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap tải_xuống {
+            get {
+                object obj = ResourceManager.GetObject("tải xuống", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap z7655476650624_c06fd510e6cccfeba89588ba1ea9df61 {
+            get {
+                object obj = ResourceManager.GetObject("z7655476650624_c06fd510e6cccfeba89588ba1ea9df61", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap z7655476666655_ef8b80ee502b0b222ba08b9757d98dbc {
+            get {
+                object obj = ResourceManager.GetObject("z7655476666655_ef8b80ee502b0b222ba08b9757d98dbc", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
