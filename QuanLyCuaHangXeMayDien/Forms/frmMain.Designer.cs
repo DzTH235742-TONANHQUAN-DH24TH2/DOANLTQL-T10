@@ -37,6 +37,7 @@
             button2 = new Button();
             btnThoat = new Button();
             panel1 = new Panel();
+            btnXeMayDien = new Button();
             btnThongKe = new Button();
             btnHoaDon = new Button();
             panel2 = new Panel();
@@ -132,6 +133,7 @@
             // panel1
             // 
             panel1.BackColor = Color.SteelBlue;
+            panel1.Controls.Add(btnXeMayDien);
             panel1.Controls.Add(btnThongKe);
             panel1.Controls.Add(btnHoaDon);
             panel1.Controls.Add(btnLoaiXe);
@@ -145,11 +147,23 @@
             panel1.Size = new Size(181, 583);
             panel1.TabIndex = 5;
             // 
+            // btnXeMayDien
+            // 
+            btnXeMayDien.BackColor = Color.LightCyan;
+            btnXeMayDien.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnXeMayDien.Location = new Point(10, 401);
+            btnXeMayDien.Name = "btnXeMayDien";
+            btnXeMayDien.Size = new Size(150, 34);
+            btnXeMayDien.TabIndex = 7;
+            btnXeMayDien.Text = "Xe Máy Điện";
+            btnXeMayDien.UseVisualStyleBackColor = false;
+            btnXeMayDien.Click += btnXeMayDien_Click;
+            // 
             // btnThongKe
             // 
             btnThongKe.BackColor = Color.LightCyan;
             btnThongKe.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnThongKe.Location = new Point(10, 404);
+            btnThongKe.Location = new Point(10, 462);
             btnThongKe.Name = "btnThongKe";
             btnThongKe.Size = new Size(150, 34);
             btnThongKe.TabIndex = 6;
@@ -233,5 +247,6 @@
         private Panel pnlContent;
         private Button btnHoaDon;
         private Button btnThongKe;
+        private Button btnXeMayDien;
     }
 }

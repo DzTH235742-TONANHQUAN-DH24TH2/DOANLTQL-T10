@@ -70,6 +70,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
         public void ChuaDangNhap()
         {
+            btnXeMayDien.Enabled = false; // Khóa nút Xe Máy Điện
             btnLoaiXe.Enabled = false;
             btnHangXe.Enabled = false;
             btnKhachHang.Enabled = false;
@@ -79,6 +80,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
         public void QuyenQuanLy()
         {
+            btnXeMayDien.Enabled = true; // Quản lý được quyền mở Quản Lý Xe
             btnLoaiXe.Enabled = true;
             btnHangXe.Enabled = true;
             btnKhachHang.Enabled = true;
@@ -89,6 +91,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
         public void QuyenNhanVien()
         {
+            btnXeMayDien.Enabled = false; // Nhân viên không được quyền nhập/xuất/xóa xe
             btnLoaiXe.Enabled = false;
             btnHangXe.Enabled = false;
             btnNhanVien.Enabled = false;
@@ -106,12 +109,19 @@ namespace QuanLyCuaHangXeMayDien.Forms
             activeForm = childForm;
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
-            childForm.Dock = DockStyle.Fill; // Ép form phóng to kín màn hình
+            childForm.Dock = DockStyle.Fill;
 
             pnlContent.Controls.Add(childForm);
             pnlContent.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
+        }
+
+        // ================= CÁC NÚT MỞ FORM =================
+
+        private void btnXeMayDien_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new frmXeMayDien());
         }
 
         private void btnLoaiXe_Click(object sender, EventArgs e)
@@ -139,6 +149,11 @@ namespace QuanLyCuaHangXeMayDien.Forms
             OpenChildForm(new frmHoaDon());
         }
 
+        private void btnThongKe_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new QuanLyCuaHangXeMayDien.Reports.frmThongKeDoanhThu());
+        }
+
         private void btnThoat_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn thoát chương trình?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -147,9 +162,5 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
         }
 
-        private void btnThongKe_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new QuanLyCuaHangXeMayDien.Reports.frmThongKeDoanhThu());
-        }
     }
 }
