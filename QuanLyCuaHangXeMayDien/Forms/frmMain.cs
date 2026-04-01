@@ -43,24 +43,14 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     goto LamLai;
                 }
 
-                if (mk == nv.MatKhau)
+                if (nv.MatKhau != mk)
                 {
-                    hoVaTenNhanVien = nv.HoTen;
-
-                    if (nv.QuyenHan == true)
-                    {
-                        QuyenQuanLy();
-                    }
-                    else
-                    {
-                        QuyenNhanVien();
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Mật khẩu không chính xác!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Mật khẩu không đúng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     goto LamLai;
                 }
+
+                hoVaTenNhanVien = nv.HoTen;
+                DaDangNhap();
             }
             else
             {
@@ -68,49 +58,26 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
         }
 
-        public void ChuaDangNhap()
+        private void ChuaDangNhap()
         {
-            btnXeMayDien.Enabled = false; // Khóa nút Xe Máy Điện
-            btnLoaiXe.Enabled = false;
-            btnHangXe.Enabled = false;
-            btnKhachHang.Enabled = false;
-            btnNhanVien.Enabled = false;
-            btnHoaDon.Enabled = false;
+            panel1.Enabled = false;
+            label1.Text = "Chưa đăng nhập";
         }
 
-        public void QuyenQuanLy()
+        private void DaDangNhap()
         {
-            btnXeMayDien.Enabled = true; // Quản lý được quyền mở Quản Lý Xe
-            btnLoaiXe.Enabled = true;
-            btnHangXe.Enabled = true;
-            btnKhachHang.Enabled = true;
-            btnNhanVien.Enabled = true;
-            btnHoaDon.Enabled = true;
-            this.Text = "Hệ Thống Quản Lý - Quản lý: " + hoVaTenNhanVien;
-        }
-
-        public void QuyenNhanVien()
-        {
-            btnXeMayDien.Enabled = false; // Nhân viên không được quyền nhập/xuất/xóa xe
-            btnLoaiXe.Enabled = false;
-            btnHangXe.Enabled = false;
-            btnNhanVien.Enabled = false;
-            btnKhachHang.Enabled = true;
-            btnHoaDon.Enabled = true;
-            this.Text = "Hệ Thống Quản Lý - Nhân viên: " + hoVaTenNhanVien;
+            panel1.Enabled = true;
+            label1.Text = "Xin chào: " + hoVaTenNhanVien;
         }
 
         private void OpenChildForm(Form childForm)
         {
             if (activeForm != null)
-            {
                 activeForm.Close();
-            }
             activeForm = childForm;
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
-
             pnlContent.Controls.Add(childForm);
             pnlContent.Tag = childForm;
             childForm.BringToFront();
@@ -149,18 +116,12 @@ namespace QuanLyCuaHangXeMayDien.Forms
             OpenChildForm(new frmHoaDon());
         }
 
-        private void btnThongKe_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new QuanLyCuaHangXeMayDien.Reports.frmThongKeDoanhThu());
-        }
-
         private void btnThoat_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Bạn có chắc chắn muốn thoát chương trình?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Bạn có muốn thoát chương trình?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 Application.Exit();
             }
         }
-
     }
 }

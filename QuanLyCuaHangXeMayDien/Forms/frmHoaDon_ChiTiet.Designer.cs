@@ -36,17 +36,16 @@
             cboKhachHang = new ComboBox();
             cboNhanVien = new ComboBox();
             groupBox2 = new GroupBox();
+            btnXoa = new Button();
+            btnXacNhan = new Button();
+            btnHuyBo = new Button();
+            btnThem = new Button();
             dataGridView = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
             TenXe = new DataGridViewTextBoxColumn();
             DonGiaBan = new DataGridViewTextBoxColumn();
             SoLuongBan = new DataGridViewTextBoxColumn();
             ThanhTien = new DataGridViewTextBoxColumn();
-            Thoát = new Button();
-            btnInHoaDon = new Button();
-            btnLuuHoaDon = new Button();
-            btnXoa = new Button();
-            btnXacNhanBan = new Button();
             numSoLuongBan = new NumericUpDown();
             label6 = new Label();
             numDonGiaBan = new NumericUpDown();
@@ -74,7 +73,7 @@
             groupBox1.Size = new Size(814, 143);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Thông Tin Hóa Đơn";
+            groupBox1.Text = "Thông Tin Lập";
             // 
             // txtGhiChuHoaDon
             // 
@@ -128,12 +127,11 @@
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(dataGridView);
-            groupBox2.Controls.Add(Thoát);
-            groupBox2.Controls.Add(btnInHoaDon);
-            groupBox2.Controls.Add(btnLuuHoaDon);
             groupBox2.Controls.Add(btnXoa);
-            groupBox2.Controls.Add(btnXacNhanBan);
+            groupBox2.Controls.Add(btnXacNhan);
+            groupBox2.Controls.Add(btnHuyBo);
+            groupBox2.Controls.Add(btnThem);
+            groupBox2.Controls.Add(dataGridView);
             groupBox2.Controls.Add(numSoLuongBan);
             groupBox2.Controls.Add(label6);
             groupBox2.Controls.Add(numDonGiaBan);
@@ -146,7 +144,83 @@
             groupBox2.Size = new Size(814, 342);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Thông Tin Chi Tiết Hóa Đơn";
+            groupBox2.Text = "Thông Tin Bán";
+            // 
+            // btnXoa
+            // 
+            btnXoa.BackColor = Color.SteelBlue;
+            btnXoa.Cursor = Cursors.Hand;
+            btnXoa.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnXoa.FlatAppearance.BorderSize = 0;
+            btnXoa.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnXoa.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnXoa.ForeColor = SystemColors.ButtonHighlight;
+            btnXoa.Location = new Point(701, 43);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(82, 43);
+            btnXoa.TabIndex = 23;
+            btnXoa.Text = "Xóa";
+            btnXoa.UseVisualStyleBackColor = false;
+            btnXoa.Click += btnXoa_Click;
+            // 
+            // btnXacNhan
+            // 
+            btnXacNhan.BackColor = Color.SteelBlue;
+            btnXacNhan.Cursor = Cursors.Hand;
+            btnXacNhan.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnXacNhan.FlatAppearance.BorderSize = 0;
+            btnXacNhan.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnXacNhan.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnXacNhan.FlatStyle = FlatStyle.Flat;
+            btnXacNhan.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnXacNhan.ForeColor = SystemColors.ButtonHighlight;
+            btnXacNhan.Location = new Point(282, 287);
+            btnXacNhan.Name = "btnXacNhan";
+            btnXacNhan.Size = new Size(116, 43);
+            btnXacNhan.TabIndex = 22;
+            btnXacNhan.Text = "Xác Nhận";
+            btnXacNhan.UseVisualStyleBackColor = false;
+            btnXacNhan.Click += btnXacNhan_Click;
+            // 
+            // btnHuyBo
+            // 
+            btnHuyBo.BackColor = Color.SteelBlue;
+            btnHuyBo.Cursor = Cursors.Hand;
+            btnHuyBo.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnHuyBo.FlatAppearance.BorderSize = 0;
+            btnHuyBo.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnHuyBo.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnHuyBo.FlatStyle = FlatStyle.Flat;
+            btnHuyBo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnHuyBo.ForeColor = SystemColors.ButtonHighlight;
+            btnHuyBo.Location = new Point(419, 287);
+            btnHuyBo.Name = "btnHuyBo";
+            btnHuyBo.Size = new Size(89, 43);
+            btnHuyBo.TabIndex = 21;
+            btnHuyBo.Text = "Hủy Bỏ";
+            btnHuyBo.UseVisualStyleBackColor = false;
+            btnHuyBo.Click += btnHuyBo_Click;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.SteelBlue;
+            btnThem.Cursor = Cursors.Hand;
+            btnThem.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnThem.FlatAppearance.BorderSize = 0;
+            btnThem.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnThem.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnThem.ForeColor = SystemColors.ButtonHighlight;
+            btnThem.Location = new Point(589, 43);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(82, 43);
+            btnThem.TabIndex = 20;
+            btnThem.Text = "Thêm";
+            btnThem.UseVisualStyleBackColor = false;
+            btnThem.Click += btnThem_Click;
             // 
             // dataGridView
             // 
@@ -196,58 +270,6 @@
             ThanhTien.MinimumWidth = 8;
             ThanhTien.Name = "ThanhTien";
             // 
-            // Thoát
-            // 
-            Thoát.ForeColor = Color.Red;
-            Thoát.Location = new Point(494, 302);
-            Thoát.Name = "Thoát";
-            Thoát.Size = new Size(112, 34);
-            Thoát.TabIndex = 10;
-            Thoát.Text = "Thoát";
-            Thoát.UseVisualStyleBackColor = true;
-            Thoát.Click += btnThoat_Click;
-            // 
-            // btnInHoaDon
-            // 
-            btnInHoaDon.Location = new Point(338, 302);
-            btnInHoaDon.Name = "btnInHoaDon";
-            btnInHoaDon.Size = new Size(112, 34);
-            btnInHoaDon.TabIndex = 9;
-            btnInHoaDon.Text = "In Hóa Đơn";
-            btnInHoaDon.UseVisualStyleBackColor = true;
-            // 
-            // btnLuuHoaDon
-            // 
-            btnLuuHoaDon.ForeColor = Color.Blue;
-            btnLuuHoaDon.Location = new Point(191, 302);
-            btnLuuHoaDon.Name = "btnLuuHoaDon";
-            btnLuuHoaDon.Size = new Size(112, 34);
-            btnLuuHoaDon.TabIndex = 8;
-            btnLuuHoaDon.Text = "Lưu";
-            btnLuuHoaDon.UseVisualStyleBackColor = true;
-            btnLuuHoaDon.Click += btnLuuHoaDon_Click;
-            // 
-            // btnXoa
-            // 
-            btnXoa.ForeColor = Color.Red;
-            btnXoa.Location = new Point(696, 52);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(112, 34);
-            btnXoa.TabIndex = 7;
-            btnXoa.Text = "Xóa";
-            btnXoa.UseVisualStyleBackColor = true;
-           //btnXoa.Click += btnXoa_Click;
-            // 
-            // btnXacNhanBan
-            // 
-            btnXacNhanBan.Location = new Point(582, 52);
-            btnXacNhanBan.Name = "btnXacNhanBan";
-            btnXacNhanBan.Size = new Size(112, 34);
-            btnXacNhanBan.TabIndex = 6;
-            btnXacNhanBan.Text = "Xác Nhận Bán";
-            btnXacNhanBan.UseVisualStyleBackColor = true;
-            btnXacNhanBan.Click += btnXacNhanBan_Click;
-            // 
             // numSoLuongBan
             // 
             numSoLuongBan.Location = new Point(419, 57);
@@ -287,7 +309,6 @@
             cboXe.Name = "cboXe";
             cboXe.Size = new Size(182, 33);
             cboXe.TabIndex = 1;
-            //cboXe.SelectionChangeCommitted += cboXe_SelectionChangeCommitted;
             // 
             // label4
             // 
@@ -336,15 +357,14 @@
         private ComboBox cboXe;
         private Label label4;
         private DataGridView dataGridView;
-        private Button Thoát;
-        private Button btnInHoaDon;
-        private Button btnLuuHoaDon;
-        private Button btnXoa;
-        private Button btnXacNhanBan;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenXe;
         private DataGridViewTextBoxColumn DonGiaBan;
         private DataGridViewTextBoxColumn SoLuongBan;
         private DataGridViewTextBoxColumn ThanhTien;
+        private Button btnHuyBo;
+        private Button btnThem;
+        private Button btnXoa;
+        private Button btnXacNhan;
     }
 }

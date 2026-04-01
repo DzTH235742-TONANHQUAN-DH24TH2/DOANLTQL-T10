@@ -38,7 +38,6 @@
             btnThoat = new Button();
             panel1 = new Panel();
             btnXeMayDien = new Button();
-            btnThongKe = new Button();
             btnHoaDon = new Button();
             panel2 = new Panel();
             label1 = new Label();
@@ -59,11 +58,11 @@
             // btnLoaiXe
             // 
             btnLoaiXe.BackColor = Color.LightCyan;
-            btnLoaiXe.FlatStyle = FlatStyle.Popup;
+            btnLoaiXe.FlatStyle = FlatStyle.Flat;
             btnLoaiXe.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnLoaiXe.Location = new Point(13, 91);
+            btnLoaiXe.Location = new Point(14, 240);
             btnLoaiXe.Name = "btnLoaiXe";
-            btnLoaiXe.Size = new Size(149, 34);
+            btnLoaiXe.Size = new Size(149, 44);
             btnLoaiXe.TabIndex = 1;
             btnLoaiXe.Text = "Loại Xe";
             btnLoaiXe.UseVisualStyleBackColor = false;
@@ -72,11 +71,11 @@
             // btnHangXe
             // 
             btnHangXe.BackColor = Color.LightCyan;
-            btnHangXe.FlatStyle = FlatStyle.Popup;
+            btnHangXe.FlatStyle = FlatStyle.Flat;
             btnHangXe.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnHangXe.Location = new Point(11, 152);
+            btnHangXe.Location = new Point(14, 168);
             btnHangXe.Name = "btnHangXe";
-            btnHangXe.Size = new Size(149, 34);
+            btnHangXe.Size = new Size(149, 42);
             btnHangXe.TabIndex = 2;
             btnHangXe.Text = "Hãng Xe";
             btnHangXe.UseVisualStyleBackColor = false;
@@ -85,11 +84,11 @@
             // btnKhachHang
             // 
             btnKhachHang.BackColor = Color.LightCyan;
-            btnKhachHang.FlatStyle = FlatStyle.Popup;
+            btnKhachHang.FlatStyle = FlatStyle.Flat;
             btnKhachHang.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnKhachHang.Location = new Point(11, 218);
+            btnKhachHang.Location = new Point(14, 461);
             btnKhachHang.Name = "btnKhachHang";
-            btnKhachHang.Size = new Size(150, 34);
+            btnKhachHang.Size = new Size(150, 45);
             btnKhachHang.TabIndex = 3;
             btnKhachHang.Text = "Khách Hàng";
             btnKhachHang.UseVisualStyleBackColor = false;
@@ -98,10 +97,11 @@
             // btnNhanVien
             // 
             btnNhanVien.BackColor = Color.LightCyan;
+            btnNhanVien.FlatStyle = FlatStyle.Flat;
             btnNhanVien.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnNhanVien.Location = new Point(12, 283);
+            btnNhanVien.Location = new Point(14, 314);
             btnNhanVien.Name = "btnNhanVien";
-            btnNhanVien.Size = new Size(150, 34);
+            btnNhanVien.Size = new Size(150, 44);
             btnNhanVien.TabIndex = 4;
             btnNhanVien.Text = "Nhân Viên";
             btnNhanVien.UseVisualStyleBackColor = false;
@@ -119,12 +119,13 @@
             // btnThoat
             // 
             btnThoat.BackColor = Color.IndianRed;
+            btnThoat.Dock = DockStyle.Bottom;
             btnThoat.FlatStyle = FlatStyle.Flat;
             btnThoat.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
             btnThoat.ForeColor = SystemColors.ButtonHighlight;
-            btnThoat.Location = new Point(10, 537);
+            btnThoat.Location = new Point(0, 537);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(149, 34);
+            btnThoat.Size = new Size(181, 46);
             btnThoat.TabIndex = 0;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = false;
@@ -134,7 +135,6 @@
             // 
             panel1.BackColor = Color.SteelBlue;
             panel1.Controls.Add(btnXeMayDien);
-            panel1.Controls.Add(btnThongKe);
             panel1.Controls.Add(btnHoaDon);
             panel1.Controls.Add(btnLoaiXe);
             panel1.Controls.Add(btnThoat);
@@ -150,34 +150,24 @@
             // btnXeMayDien
             // 
             btnXeMayDien.BackColor = Color.LightCyan;
+            btnXeMayDien.FlatStyle = FlatStyle.Flat;
             btnXeMayDien.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnXeMayDien.Location = new Point(10, 401);
+            btnXeMayDien.Location = new Point(13, 91);
             btnXeMayDien.Name = "btnXeMayDien";
-            btnXeMayDien.Size = new Size(150, 34);
+            btnXeMayDien.Size = new Size(150, 47);
             btnXeMayDien.TabIndex = 7;
             btnXeMayDien.Text = "Xe Máy Điện";
             btnXeMayDien.UseVisualStyleBackColor = false;
             btnXeMayDien.Click += btnXeMayDien_Click;
             // 
-            // btnThongKe
-            // 
-            btnThongKe.BackColor = Color.LightCyan;
-            btnThongKe.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnThongKe.Location = new Point(10, 462);
-            btnThongKe.Name = "btnThongKe";
-            btnThongKe.Size = new Size(150, 34);
-            btnThongKe.TabIndex = 6;
-            btnThongKe.Text = "Thống Kê";
-            btnThongKe.UseVisualStyleBackColor = false;
-            btnThongKe.Click += btnThongKe_Click;
-            // 
             // btnHoaDon
             // 
             btnHoaDon.BackColor = Color.LightCyan;
+            btnHoaDon.FlatStyle = FlatStyle.Flat;
             btnHoaDon.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            btnHoaDon.Location = new Point(10, 341);
+            btnHoaDon.Location = new Point(14, 388);
             btnHoaDon.Name = "btnHoaDon";
-            btnHoaDon.Size = new Size(150, 34);
+            btnHoaDon.Size = new Size(150, 43);
             btnHoaDon.TabIndex = 5;
             btnHoaDon.Text = "Hóa Đơn";
             btnHoaDon.UseVisualStyleBackColor = false;
@@ -190,7 +180,7 @@
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(181, 0);
             panel2.Name = "panel2";
-            panel2.Size = new Size(703, 79);
+            panel2.Size = new Size(626, 79);
             panel2.TabIndex = 6;
             // 
             // label1
@@ -200,9 +190,9 @@
             label1.ForeColor = SystemColors.ButtonHighlight;
             label1.Location = new Point(0, 0);
             label1.Name = "label1";
-            label1.Size = new Size(703, 79);
+            label1.Size = new Size(626, 79);
             label1.TabIndex = 0;
-            label1.Text = "QUẢN LÝ CỬA HÀNG XE MÁY ĐIỆN";
+            label1.Text = "HỆ THỐNG QUẢN LÝ CỬA HÀNG XE MÁY ĐIỆN";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlContent
@@ -212,14 +202,14 @@
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(181, 79);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(703, 504);
+            pnlContent.Size = new Size(626, 504);
             pnlContent.TabIndex = 7;
             // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 583);
+            ClientSize = new Size(807, 583);
             Controls.Add(pnlContent);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -246,7 +236,6 @@
         private Label label1;
         private Panel pnlContent;
         private Button btnHoaDon;
-        private Button btnThongKe;
         private Button btnXeMayDien;
     }
 }

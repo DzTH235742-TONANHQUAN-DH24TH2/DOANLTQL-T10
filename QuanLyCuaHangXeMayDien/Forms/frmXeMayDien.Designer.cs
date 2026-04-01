@@ -40,12 +40,16 @@
             SoLuong = new DataGridViewTextBoxColumn();
             groupBox2 = new GroupBox();
             panel2 = new Panel();
-            btnLamMoi = new Button();
-            txtSoLuong = new TextBox();
-            btnSua = new Button();
-            label3 = new Label();
+            btnHuyBo = new Button();
+            btnLuu = new Button();
             btnXoa = new Button();
+            btnSua = new Button();
             btnThem = new Button();
+            txtTimKiem = new TextBox();
+            label7 = new Label();
+            btnTim = new Button();
+            txtSoLuong = new TextBox();
+            label3 = new Label();
             cmbLoaiXe = new ComboBox();
             cmbNhaSanXuat = new ComboBox();
             label5 = new Label();
@@ -65,10 +69,10 @@
             // 
             groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(panel1);
-            groupBox1.Dock = DockStyle.Top;
+            groupBox1.Dock = DockStyle.Fill;
             groupBox1.Location = new Point(0, 0);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(922, 348);
+            groupBox1.Size = new Size(1040, 620);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Danh Sách Xe";
@@ -78,7 +82,7 @@
             label6.Anchor = AnchorStyles.Top;
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 14F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            label6.Location = new Point(379, 27);
+            label6.Location = new Point(438, 27);
             label6.Name = "label6";
             label6.Size = new Size(0, 38);
             label6.TabIndex = 1;
@@ -86,11 +90,11 @@
             // 
             // panel1
             // 
-            panel1.Anchor = AnchorStyles.None;
             panel1.Controls.Add(dgvXe);
-            panel1.Location = new Point(67, 77);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(3, 27);
             panel1.Name = "panel1";
-            panel1.Size = new Size(788, 210);
+            panel1.Size = new Size(1034, 590);
             panel1.TabIndex = 0;
             // 
             // dgvXe
@@ -100,11 +104,12 @@
             dgvXe.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvXe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvXe.Columns.AddRange(new DataGridViewColumn[] { ID, TenXe, LoaiXe, NhaSanXuat, DonGia, SoLuong });
-            dgvXe.Location = new Point(6, 3);
+            dgvXe.Dock = DockStyle.Fill;
+            dgvXe.Location = new Point(0, 0);
             dgvXe.MultiSelect = false;
             dgvXe.Name = "dgvXe";
             dgvXe.RowHeadersWidth = 62;
-            dgvXe.Size = new Size(776, 204);
+            dgvXe.Size = new Size(1034, 590);
             dgvXe.TabIndex = 0;
             // 
             // ID
@@ -153,23 +158,26 @@
             // 
             groupBox2.BackColor = SystemColors.Control;
             groupBox2.Controls.Add(panel2);
-            groupBox2.Dock = DockStyle.Fill;
+            groupBox2.Dock = DockStyle.Bottom;
             groupBox2.Location = new Point(0, 348);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(922, 272);
+            groupBox2.Size = new Size(1040, 272);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Thông tin xe";
             // 
             // panel2
             // 
-            panel2.Anchor = AnchorStyles.Top;
-            panel2.Controls.Add(btnLamMoi);
-            panel2.Controls.Add(txtSoLuong);
-            panel2.Controls.Add(btnSua);
-            panel2.Controls.Add(label3);
+            panel2.Controls.Add(btnHuyBo);
+            panel2.Controls.Add(btnLuu);
             panel2.Controls.Add(btnXoa);
+            panel2.Controls.Add(btnSua);
             panel2.Controls.Add(btnThem);
+            panel2.Controls.Add(txtTimKiem);
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(btnTim);
+            panel2.Controls.Add(txtSoLuong);
+            panel2.Controls.Add(label3);
             panel2.Controls.Add(cmbLoaiXe);
             panel2.Controls.Add(cmbNhaSanXuat);
             panel2.Controls.Add(label5);
@@ -178,20 +186,141 @@
             panel2.Controls.Add(label2);
             panel2.Controls.Add(txtTenXe);
             panel2.Controls.Add(label1);
-            panel2.Location = new Point(15, 27);
+            panel2.Dock = DockStyle.Fill;
+            panel2.Location = new Point(3, 27);
             panel2.Name = "panel2";
-            panel2.Size = new Size(895, 187);
+            panel2.Size = new Size(1034, 242);
             panel2.TabIndex = 5;
             // 
-            // btnLamMoi
+            // btnHuyBo
             // 
-            btnLamMoi.Location = new Point(767, 86);
-            btnLamMoi.Name = "btnLamMoi";
-            btnLamMoi.Size = new Size(112, 34);
-            btnLamMoi.TabIndex = 25;
-            btnLamMoi.Text = "Làm Mới";
-            btnLamMoi.UseVisualStyleBackColor = true;
-            btnLamMoi.Click += btnLamMoi_Click;
+            btnHuyBo.BackColor = Color.SteelBlue;
+            btnHuyBo.Cursor = Cursors.Hand;
+            btnHuyBo.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnHuyBo.FlatAppearance.BorderSize = 0;
+            btnHuyBo.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnHuyBo.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnHuyBo.FlatStyle = FlatStyle.Flat;
+            btnHuyBo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnHuyBo.ForeColor = SystemColors.ButtonHighlight;
+            btnHuyBo.Location = new Point(391, 194);
+            btnHuyBo.Name = "btnHuyBo";
+            btnHuyBo.Size = new Size(82, 44);
+            btnHuyBo.TabIndex = 43;
+            btnHuyBo.Text = "Hủy bỏ";
+            btnHuyBo.UseVisualStyleBackColor = false;
+            btnHuyBo.Click += btnHuy_Click;
+            // 
+            // btnLuu
+            // 
+            btnLuu.BackColor = Color.SteelBlue;
+            btnLuu.Cursor = Cursors.Hand;
+            btnLuu.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnLuu.FlatAppearance.BorderSize = 0;
+            btnLuu.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnLuu.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnLuu.FlatStyle = FlatStyle.Flat;
+            btnLuu.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnLuu.ForeColor = SystemColors.ButtonHighlight;
+            btnLuu.Location = new Point(294, 196);
+            btnLuu.Name = "btnLuu";
+            btnLuu.Size = new Size(82, 43);
+            btnLuu.TabIndex = 42;
+            btnLuu.Text = "Lưu";
+            btnLuu.UseVisualStyleBackColor = false;
+            btnLuu.Click += btnLuu_Click;
+            // 
+            // btnXoa
+            // 
+            btnXoa.BackColor = Color.SteelBlue;
+            btnXoa.Cursor = Cursors.Hand;
+            btnXoa.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnXoa.FlatAppearance.BorderSize = 0;
+            btnXoa.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnXoa.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnXoa.ForeColor = SystemColors.ButtonHighlight;
+            btnXoa.Location = new Point(101, 196);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(82, 43);
+            btnXoa.TabIndex = 41;
+            btnXoa.Text = "Xóa";
+            btnXoa.UseVisualStyleBackColor = false;
+            btnXoa.Click += btnXoa_Click;
+            // 
+            // btnSua
+            // 
+            btnSua.BackColor = Color.SteelBlue;
+            btnSua.Cursor = Cursors.Hand;
+            btnSua.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnSua.FlatAppearance.BorderSize = 0;
+            btnSua.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnSua.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnSua.FlatStyle = FlatStyle.Flat;
+            btnSua.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnSua.ForeColor = SystemColors.ButtonHighlight;
+            btnSua.Location = new Point(197, 196);
+            btnSua.Name = "btnSua";
+            btnSua.Size = new Size(82, 43);
+            btnSua.TabIndex = 40;
+            btnSua.Text = "Sửa";
+            btnSua.UseVisualStyleBackColor = false;
+            btnSua.Click += btnSua_Click;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.SteelBlue;
+            btnThem.Cursor = Cursors.Hand;
+            btnThem.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnThem.FlatAppearance.BorderSize = 0;
+            btnThem.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnThem.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnThem.ForeColor = SystemColors.ButtonHighlight;
+            btnThem.Location = new Point(10, 196);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(82, 43);
+            btnThem.TabIndex = 39;
+            btnThem.Text = "Thêm";
+            btnThem.UseVisualStyleBackColor = false;
+            btnThem.Click += btnThem_Click;
+            // 
+            // txtTimKiem
+            // 
+            txtTimKiem.Location = new Point(703, 202);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.Size = new Size(308, 31);
+            txtTimKiem.TabIndex = 38;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(703, 156);
+            label7.Name = "label7";
+            label7.Size = new Size(216, 25);
+            label7.TabIndex = 37;
+            label7.Text = "Nhập thông tin tìm kiếm :";
+            // 
+            // btnTim
+            // 
+            btnTim.BackColor = Color.SteelBlue;
+            btnTim.Cursor = Cursors.Hand;
+            btnTim.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnTim.FlatAppearance.BorderSize = 0;
+            btnTim.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnTim.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnTim.FlatStyle = FlatStyle.Flat;
+            btnTim.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnTim.ForeColor = SystemColors.ButtonHighlight;
+            btnTim.Location = new Point(605, 194);
+            btnTim.Name = "btnTim";
+            btnTim.Size = new Size(82, 44);
+            btnTim.TabIndex = 36;
+            btnTim.Text = "Tìm kiếm";
+            btnTim.UseVisualStyleBackColor = false;
+            btnTim.Click += btnTim_Click;
             // 
             // txtSoLuong
             // 
@@ -199,16 +328,6 @@
             txtSoLuong.Name = "txtSoLuong";
             txtSoLuong.Size = new Size(156, 31);
             txtSoLuong.TabIndex = 4;
-            // 
-            // btnSua
-            // 
-            btnSua.Location = new Point(649, 87);
-            btnSua.Name = "btnSua";
-            btnSua.Size = new Size(112, 34);
-            btnSua.TabIndex = 24;
-            btnSua.Text = "Sửa";
-            btnSua.UseVisualStyleBackColor = true;
-            btnSua.Click += btnSua_Click;
             // 
             // label3
             // 
@@ -218,26 +337,6 @@
             label3.Size = new Size(93, 25);
             label3.TabIndex = 3;
             label3.Text = "Số Lượng:";
-            // 
-            // btnXoa
-            // 
-            btnXoa.Location = new Point(767, 30);
-            btnXoa.Name = "btnXoa";
-            btnXoa.Size = new Size(112, 34);
-            btnXoa.TabIndex = 23;
-            btnXoa.Text = "Xóa";
-            btnXoa.UseVisualStyleBackColor = true;
-            btnXoa.Click += btnXoa_Click;
-            // 
-            // btnThem
-            // 
-            btnThem.Location = new Point(649, 30);
-            btnThem.Name = "btnThem";
-            btnThem.Size = new Size(112, 34);
-            btnThem.TabIndex = 22;
-            btnThem.Text = "Thêm";
-            btnThem.UseVisualStyleBackColor = true;
-            btnThem.Click += btnThem_Click;
             // 
             // cmbLoaiXe
             // 
@@ -309,12 +408,11 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(922, 620);
+            ClientSize = new Size(1040, 620);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmXeMayDien";
             Text = "frmXeMayDien";
-            Load += FrmXeMayDien_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             panel1.ResumeLayout(false);
@@ -340,10 +438,6 @@
         private TextBox txtSoLuong;
         private Label label3;
         private Panel panel2;
-        private Button btnLamMoi;
-        private Button btnSua;
-        private Button btnXoa;
-        private Button btnThem;
         private ComboBox cmbLoaiXe;
         private ComboBox cmbNhaSanXuat;
         private Label label5;
@@ -353,5 +447,13 @@
         private TextBox txtTenXe;
         private Label label1;
         private Label label6;
+        private TextBox txtTimKiem;
+        private Label label7;
+        private Button btnTim;
+        private Button btnHuyBo;
+        private Button btnLuu;
+        private Button btnXoa;
+        private Button btnSua;
+        private Button btnThem;
     }
 }
