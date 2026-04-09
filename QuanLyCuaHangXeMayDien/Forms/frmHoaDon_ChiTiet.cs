@@ -11,7 +11,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
     public partial class frmHoaDon_ChiTiet : Form
     {
         QLXMDDbContext context = new QLXMDDbContext();
-        int id; // Chứa mã hóa đơn (0 = tạo mới, >0 = sửa hóa đơn cũ)
+        int id;
         BindingList<DanhSachHoaDon_ChiTiet> hoaDonChiTiet = new BindingList<DanhSachHoaDon_ChiTiet>();
 
         public frmHoaDon_ChiTiet()
@@ -28,23 +28,34 @@ namespace QuanLyCuaHangXeMayDien.Forms
         private void frmHoaDon_ChiTiet_Load(object sender, EventArgs e)
         {
             UIHelper.FormatDataGrid(dataGridView);
-
-            // Sửa lỗi giới hạn 100 của ô Đơn Giá (Tăng lên 2 tỷ)
             numDonGiaBan.Maximum = 2000000000;
+
+            // --- BẬT DẤU CHẤM PHÂN CÁCH HÀNG NGHÌN Ô NHẬP ---
+            numDonGiaBan.ThousandsSeparator = true;
+            numSoLuongBan.ThousandsSeparator = true;
+
+            // --- ĐỊNH DẠNG DẤU CHẤM CHO CỘT TIỀN ---
+            if (dataGridView.Columns["DonGiaBan"] != null)
+            {
+                dataGridView.Columns["DonGiaBan"].DefaultCellStyle.Format = "N0";
+                dataGridView.Columns["DonGiaBan"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
+            if (dataGridView.Columns["ThanhTien"] != null)
+            {
+                dataGridView.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
+                dataGridView.Columns["ThanhTien"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
 
             cboNhanVien.DataSource = context.NhanViens.ToList();
             cboNhanVien.ValueMember = "ID";
             cboNhanVien.DisplayMember = "HoTen";
 
-            cboKhachHang.DataSource = context.KhachHangs.ToList();
-            cboKhachHang.ValueMember = "ID";
-            cboKhachHang.DisplayMember = "HoTen";
+            LoadComboboxKhachHang();
 
             cboXe.DataSource = context.XeMayDiens.ToList();
             cboXe.ValueMember = "ID";
             cboXe.DisplayMember = "TenXe";
 
-            // Gắn sự kiện để khi chọn xe thì tự nhảy giá tiền
             cboXe.SelectedIndexChanged += cboXe_SelectedIndexChanged;
 
             dataGridView.AutoGenerateColumns = false;
@@ -72,13 +83,25 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
             dataGridView.DataSource = hoaDonChiTiet;
 
-            // Kích hoạt lấy giá cho chiếc xe đầu tiên hiển thị trên combobox khi vừa mở form
             cboXe_SelectedIndexChanged(sender, e);
         }
 
-        // ==========================================
-        // TỰ ĐỘNG LẤY GIÁ KHI CHỌN XE
-        // ==========================================
+        private void LoadComboboxKhachHang()
+        {
+            context = new QLXMDDbContext();
+            cboKhachHang.DataSource = context.KhachHangs.ToList();
+            cboKhachHang.ValueMember = "ID";
+            cboKhachHang.DisplayMember = "HoTen";
+        }
+
+        private void btnThemKhachHang_Click(object sender, EventArgs e)
+        {
+            frmKhachHang f = new frmKhachHang();
+            f.StartPosition = FormStartPosition.CenterParent;
+            f.ShowDialog();
+            LoadComboboxKhachHang();
+        }
+
         private void cboXe_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cboXe.SelectedValue != null && int.TryParse(cboXe.SelectedValue.ToString(), out int maXe))
@@ -91,9 +114,6 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
         }
 
-        // ==========================================
-        // 1. NÚT THÊM (Đưa xe vào bảng chờ dưới lưới)
-        // ==========================================
         private void btnThem_Click(object sender, EventArgs e)
         {
             if (cboXe.SelectedValue == null)
@@ -123,12 +143,9 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     ThanhTien = (int)(numSoLuongBan.Value * numDonGiaBan.Value)
                 });
             }
-            numSoLuongBan.Value = 1; // Reset số lượng về 1
+            numSoLuongBan.Value = 1;
         }
 
-        // ==========================================
-        // 2. NÚT XÓA (Xóa xe khỏi bảng chờ dưới lưới)
-        // ==========================================
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (dataGridView.CurrentRow != null)
@@ -142,9 +159,6 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
         }
 
-        // ==========================================
-        // 3. NÚT XÁC NHẬN (Lưu Hóa Đơn vào DB)
-        // ==========================================
         private void btnXacNhan_Click(object sender, EventArgs e)
         {
             if (hoaDonChiTiet.Count == 0)
@@ -181,13 +195,11 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
 
             context.SaveChanges();
+            LichSuHelper.GhiLog("Lập hóa đơn bán hàng thành công (Mã HĐ: " + hd.ID + ")");
             MessageBox.Show("Đã xác nhận và tạo hóa đơn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             this.Close();
         }
 
-        // ==========================================
-        // 4. NÚT HỦY BỎ (Thoát không lưu)
-        // ==========================================
         private void btnHuyBo_Click(object sender, EventArgs e)
         {
             if (hoaDonChiTiet.Count > 0)

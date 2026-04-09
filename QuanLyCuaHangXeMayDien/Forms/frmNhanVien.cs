@@ -129,6 +129,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
                 context.NhanViens.Add(nv);
                 context.SaveChanges();
+                LichSuHelper.GhiLog("Thêm nhân viên mới: " + nv.HoTen);
                 MessageBox.Show("Thêm nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
@@ -150,6 +151,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
                     context.NhanViens.Update(nv);
                     context.SaveChanges();
+                    LichSuHelper.GhiLog("Cập nhật thông tin nhân viên: " + nv.HoTen);
                     MessageBox.Show("Cập nhật thông tin thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -172,6 +174,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     {
                         context.NhanViens.Remove(nv);
                         context.SaveChanges();
+                        LichSuHelper.GhiLog("Xóa nhân viên có ID: " + nv.ID);
                         MessageBox.Show("Đã xóa dữ liệu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LoadData();
                     }

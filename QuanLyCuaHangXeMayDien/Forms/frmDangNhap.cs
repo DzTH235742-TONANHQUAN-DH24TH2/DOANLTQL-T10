@@ -15,6 +15,10 @@ namespace QuanLyCuaHangXeMayDien.Forms
         public frmDangNhap()
         {
             InitializeComponent();
+
+            // Gắn sự kiện nhấn phím cho 2 ô nhập liệu ngay khi khởi động Form
+            txtTenDangNhap.KeyDown += txtTenDangNhap_KeyDown;
+            txtMatKhau.KeyDown += txtMatKhau_KeyDown;
         }
 
         // Khi nhấn nút Đăng nhập
@@ -29,12 +33,23 @@ namespace QuanLyCuaHangXeMayDien.Forms
             this.DialogResult = DialogResult.Cancel;
         }
 
-        // Nhấn Enter ở ô Mật khẩu để đăng nhập nhanh
+        // Nhấn Enter ở ô Tên đăng nhập -> Nhảy xuống ô Mật khẩu
+        private void txtTenDangNhap_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true; // Tắt tiếng "Bíp" khó chịu của Windows
+                txtMatKhau.Focus();        // Nhảy con trỏ nhấp nháy xuống ô Mật khẩu
+            }
+        }
+
+        // Nhấn Enter ở ô Mật khẩu -> Đăng nhập luôn
         private void txtMatKhau_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
-                btnDangNhap_Click(sender, e);
+                e.SuppressKeyPress = true;  // Tắt tiếng "Bíp"
+                btnDangNhap.PerformClick(); // Lệnh này tương đương với việc lấy chuột click vào nút Đăng nhập
             }
         }
     }

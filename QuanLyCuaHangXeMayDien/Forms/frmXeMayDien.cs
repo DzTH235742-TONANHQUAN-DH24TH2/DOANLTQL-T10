@@ -16,26 +16,20 @@ namespace QuanLyCuaHangXeMayDien.Forms
         public frmXeMayDien()
         {
             InitializeComponent();
-
-            // Gắn sự kiện để đảm bảo Load và Click ăn khớp với code
             this.Load += frmXeMayDien_Load;
             dgvXe.CellClick += DgvXe_CellClick;
         }
 
         private void BatTatChucNang(bool giaTri)
         {
-            // Bật/Tắt các nút
             btnLuu.Enabled = giaTri;
-            btnHuyBo.Enabled = giaTri; // Chú ý: Nếu ngoài Design bạn đặt tên là btnHuyBo thì sửa chữ btnHuy lại nhé
-
-            // Bật/Tắt các ô nhập liệu
+            btnHuyBo.Enabled = giaTri;
             txtTenXe.Enabled = giaTri;
             txtDonGia.Enabled = giaTri;
             txtSoLuong.Enabled = giaTri;
             cmbNhaSanXuat.Enabled = giaTri;
             cmbLoaiXe.Enabled = giaTri;
 
-            // Bật/Tắt các nút chức năng chính
             btnThem.Enabled = !giaTri;
             btnSua.Enabled = !giaTri;
             btnXoa.Enabled = !giaTri;
@@ -43,8 +37,14 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
         private void frmXeMayDien_Load(object sender, EventArgs e)
         {
-            // Chỉ làm đẹp DataGridView, KHÔNG đổi màu nút bấm theo yêu cầu
             UIHelper.FormatDataGrid(dgvXe);
+
+            // --- THÊM DẤU CHẤM CHO CỘT ĐƠN GIÁ ---
+            if (dgvXe.Columns["DonGia"] != null)
+            {
+                dgvXe.Columns["DonGia"].DefaultCellStyle.Format = "N0";
+                dgvXe.Columns["DonGia"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
 
             LoadComboBox();
             BatTatChucNang(false);
@@ -65,10 +65,8 @@ namespace QuanLyCuaHangXeMayDien.Forms
         private void LoadData(string tuKhoa = "")
         {
             dgvXe.AutoGenerateColumns = false;
-
             var query = context.XeMayDiens.AsQueryable();
 
-            // Lọc tìm kiếm nếu có từ khóa
             if (!string.IsNullOrEmpty(tuKhoa))
             {
                 query = query.Where(x => x.TenXe.ToLower().Contains(tuKhoa) ||
@@ -99,7 +97,11 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     id = Convert.ToInt32(row.Cells["ID"].Value);
 
                     txtTenXe.Text = row.Cells["TenXe"].Value?.ToString();
-                    txtDonGia.Text = row.Cells["DonGia"].Value?.ToString();
+
+                    // Format có dấu chấm khi nạp lên ô TextBox
+                    if (row.Cells["DonGia"].Value != null)
+                        txtDonGia.Text = string.Format("{0:N0}", row.Cells["DonGia"].Value);
+
                     txtSoLuong.Text = row.Cells["SoLuong"].Value?.ToString();
 
                     cmbNhaSanXuat.Text = row.Cells["NhaSanXuat"].Value?.ToString();
@@ -148,12 +150,16 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
             try
             {
+                // Loại bỏ tất cả dấu chấm (hoặc phẩy) người dùng vô tình gõ trước khi ép kiểu
+                string giaTienSuaLoi = txtDonGia.Text.Replace(".", "").Replace(",", "").Trim();
+                int donGiaChuan = int.Parse(giaTienSuaLoi);
+
                 if (xuLyThem)
                 {
                     var xeMoi = new XeMayDien
                     {
                         TenXe = txtTenXe.Text.Trim(),
-                        DonGia = int.Parse(txtDonGia.Text.Trim()),
+                        DonGia = donGiaChuan,
                         SoLuong = int.Parse(txtSoLuong.Text.Trim()),
                         NhaSanXuatID = (int)cmbNhaSanXuat.SelectedValue,
                         LoaiXeID = (int)cmbLoaiXe.SelectedValue
@@ -161,6 +167,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
                     context.XeMayDiens.Add(xeMoi);
                     context.SaveChanges();
+                    LichSuHelper.GhiLog("Thêm xe máy mới: " + txtTenXe.Text.Trim());
                     MessageBox.Show("Thêm xe mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -169,12 +176,13 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     if (xeSua != null)
                     {
                         xeSua.TenXe = txtTenXe.Text.Trim();
-                        xeSua.DonGia = int.Parse(txtDonGia.Text.Trim());
+                        xeSua.DonGia = donGiaChuan;
                         xeSua.SoLuong = int.Parse(txtSoLuong.Text.Trim());
                         xeSua.NhaSanXuatID = (int)cmbNhaSanXuat.SelectedValue;
                         xeSua.LoaiXeID = (int)cmbLoaiXe.SelectedValue;
 
                         context.SaveChanges();
+                        LichSuHelper.GhiLog("Cập nhật thông tin xe máy: " + txtTenXe.Text.Trim());
                         MessageBox.Show("Cập nhật thông tin xe thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
@@ -184,7 +192,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
             }
             catch (FormatException)
             {
-                MessageBox.Show("Đơn giá và Số lượng phải là số nguyên!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Đơn giá và Số lượng phải là số hợp lệ!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
@@ -209,11 +217,11 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     {
                         context.XeMayDiens.Remove(xeXoa);
                         context.SaveChanges();
+                        LichSuHelper.GhiLog("Xóa dữ liệu có ID: " + id);
                         MessageBox.Show("Đã xóa xe thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                        id = 0; // Reset lại ID sau khi xóa
+                        id = 0;
 
-                        // Xóa trắng các ô nhập liệu
                         txtTenXe.Clear();
                         txtDonGia.Clear();
                         txtSoLuong.Clear();
@@ -238,7 +246,6 @@ namespace QuanLyCuaHangXeMayDien.Forms
 
         private void btnTim_Click(object sender, EventArgs e)
         {
-            // Chú ý: Nếu ô tìm kiếm ngoài Design bạn đặt tên khác thì đổi chữ txtTimKiem lại nhé
             string tuKhoa = txtTimKiem.Text.Trim().ToLower();
             LoadData(tuKhoa);
         }

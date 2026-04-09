@@ -63,6 +63,26 @@ namespace QuanLyCuaHangXeMayDien.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap account_circle_65dp_FFFFFF_FILL0_wght400_GRAD0_opsz48__1_ {
+            get {
+                object obj = ResourceManager.GetObject("account_circle_65dp_FFFFFF_FILL0_wght400_GRAD0_opsz48 (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap account_circle_65dp_FFFFFF_FILL0_wght400_GRAD0_opsz48__1_1 {
+            get {
+                object obj = ResourceManager.GetObject("account_circle_65dp_FFFFFF_FILL0_wght400_GRAD0_opsz48 (1)1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap add_circle_16dp_FFFFFF_FILL0_wght400_GRAD0_opsz20 {
             get {
                 object obj = ResourceManager.GetObject("add_circle_16dp_FFFFFF_FILL0_wght400_GRAD0_opsz20", resourceCulture);
@@ -73,9 +93,39 @@ namespace QuanLyCuaHangXeMayDien.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap add_circle_16dp_FFFFFF_FILL0_wght400_GRAD0_opsz201 {
+            get {
+                object obj = ResourceManager.GetObject("add_circle_16dp_FFFFFF_FILL0_wght400_GRAD0_opsz201", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap antelope {
+            get {
+                object obj = ResourceManager.GetObject("antelope", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap tải_xuống {
             get {
                 object obj = ResourceManager.GetObject("tải xuống", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap VESPA_VOLTA_AO_BRASIL {
+            get {
+                object obj = ResourceManager.GetObject("VESPA VOLTA AO BRASIL", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -96,6 +146,16 @@ namespace QuanLyCuaHangXeMayDien.Properties {
         internal static System.Drawing.Bitmap z7655476666655_ef8b80ee502b0b222ba08b9757d98dbc {
             get {
                 object obj = ResourceManager.GetObject("z7655476666655_ef8b80ee502b0b222ba08b9757d98dbc", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap z7753588332139_eed89ce5cdbfadd2cb49900820c3b065_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("z7753588332139_eed89ce5cdbfadd2cb49900820c3b065-removebg-preview", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

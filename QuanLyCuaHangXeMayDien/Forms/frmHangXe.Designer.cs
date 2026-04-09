@@ -30,6 +30,11 @@
         {
             groupBox1 = new GroupBox();
             panel2 = new Panel();
+            btnHuyBo = new Button();
+            btnLuu = new Button();
+            btnXoa = new Button();
+            btnSua = new Button();
+            btnThem = new Button();
             txtTenHangXe = new TextBox();
             label1 = new Label();
             groupBox2 = new GroupBox();
@@ -37,11 +42,6 @@
             dataGridView = new DataGridView();
             lD = new DataGridViewTextBoxColumn();
             TenHang = new DataGridViewTextBoxColumn();
-            btnHuyBo = new Button();
-            btnLuu = new Button();
-            btnXoa = new Button();
-            btnSua = new Button();
-            btnThem = new Button();
             groupBox1.SuspendLayout();
             panel2.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -74,70 +74,7 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(997, 131);
             panel2.TabIndex = 0;
-            // 
-            // txtTenHangXe
-            // 
-            txtTenHangXe.Location = new Point(312, 17);
-            txtTenHangXe.Name = "txtTenHangXe";
-            txtTenHangXe.Size = new Size(563, 31);
-            txtTenHangXe.TabIndex = 9;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(161, 20);
-            label1.Name = "label1";
-            label1.Size = new Size(119, 25);
-            label1.TabIndex = 8;
-            label1.Text = "Tên Hãng (*):";
-            // 
-            // groupBox2
-            // 
-            groupBox2.Controls.Add(panel1);
-            groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
-            groupBox2.Location = new Point(0, 161);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1277, 289);
-            groupBox2.TabIndex = 3;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Danh sách loại sản phẩm";
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(dataGridView);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(3, 27);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1271, 259);
-            panel1.TabIndex = 0;
-            // 
-            // dataGridView
-            // 
-            dataGridView.AllowUserToAddRows = false;
-            dataGridView.AllowUserToDeleteRows = false;
-            dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { lD, TenHang });
-            dataGridView.Dock = DockStyle.Fill;
-            dataGridView.Location = new Point(0, 0);
-            dataGridView.Name = "dataGridView";
-            dataGridView.RowHeadersWidth = 62;
-            dataGridView.Size = new Size(1271, 259);
-            dataGridView.TabIndex = 1;
-            // 
-            // lD
-            // 
-            lD.HeaderText = "ID";
-            lD.MinimumWidth = 8;
-            lD.Name = "lD";
-            // 
-            // TenHang
-            // 
-            TenHang.DataPropertyName = "TenNhaSanXuat";
-            TenHang.HeaderText = "Tên Hãng";
-            TenHang.MinimumWidth = 8;
-            TenHang.Name = "TenHang";
+           
             // 
             // btnHuyBo
             // 
@@ -228,6 +165,70 @@
             btnThem.TabIndex = 31;
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = false;
+            // 
+            // txtTenHangXe
+            // 
+            txtTenHangXe.Location = new Point(312, 17);
+            txtTenHangXe.Name = "txtTenHangXe";
+            txtTenHangXe.Size = new Size(563, 31);
+            txtTenHangXe.TabIndex = 9;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(161, 20);
+            label1.Name = "label1";
+            label1.Size = new Size(119, 25);
+            label1.TabIndex = 8;
+            label1.Text = "Tên Hãng (*):";
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(panel1);
+            groupBox2.Dock = DockStyle.Fill;
+            groupBox2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            groupBox2.Location = new Point(0, 161);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(1277, 289);
+            groupBox2.TabIndex = 3;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Danh sách loại sản phẩm";
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(dataGridView);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(3, 27);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1271, 259);
+            panel1.TabIndex = 0;
+            // 
+            // dataGridView
+            // 
+            dataGridView.AllowUserToAddRows = false;
+            dataGridView.AllowUserToDeleteRows = false;
+            dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { lD, TenHang });
+            dataGridView.Dock = DockStyle.Fill;
+            dataGridView.Location = new Point(0, 0);
+            dataGridView.Name = "dataGridView";
+            dataGridView.RowHeadersWidth = 62;
+            dataGridView.Size = new Size(1271, 259);
+            dataGridView.TabIndex = 1;
+            // 
+            // lD
+            // 
+            lD.HeaderText = "ID";
+            lD.MinimumWidth = 8;
+            lD.Name = "lD";
+            // 
+            // TenHang
+            // 
+            TenHang.DataPropertyName = "TenNhaSanXuat";
+            TenHang.HeaderText = "Tên Hãng";
+            TenHang.MinimumWidth = 8;
+            TenHang.Name = "TenHang";
             // 
             // frmHangXe
             // 

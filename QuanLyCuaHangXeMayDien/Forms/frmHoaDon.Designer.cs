@@ -42,7 +42,6 @@
             HoVaTenKhachHang = new DataGridViewTextBoxColumn();
             NgayLap = new DataGridViewTextBoxColumn();
             TongTienHoaDon = new DataGridViewTextBoxColumn();
-            XemChiTiet = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             panel2.SuspendLayout();
             panel1.SuspendLayout();
@@ -164,7 +163,7 @@
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, HoVaTenNhanVien, HoVaTenKhachHang, NgayLap, TongTienHoaDon, XemChiTiet });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, HoVaTenNhanVien, HoVaTenKhachHang, NgayLap, TongTienHoaDon });
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(0, 0);
             dataGridView.MultiSelect = false;
@@ -209,13 +208,6 @@
             TongTienHoaDon.MinimumWidth = 8;
             TongTienHoaDon.Name = "TongTienHoaDon";
             // 
-            // XemChiTiet
-            // 
-            XemChiTiet.DataPropertyName = "XemChiTiet";
-            XemChiTiet.HeaderText = "Chi Tiết";
-            XemChiTiet.MinimumWidth = 8;
-            XemChiTiet.Name = "XemChiTiet";
-            // 
             // frmHoaDon
             // 
             AutoScaleMode = AutoScaleMode.None;
@@ -237,17 +229,16 @@
         private Panel panel2;
         private Panel panel1;
         private DataGridView dataGridView;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn HoVaTenNhanVien;
-        private DataGridViewTextBoxColumn HoVaTenKhachHang;
-        private DataGridViewTextBoxColumn NgayLap;
-        private DataGridViewTextBoxColumn TongTienHoaDon;
-        private DataGridViewTextBoxColumn XemChiTiet;
         private Button btnXoa;
         private Button btnLapHoaDon;
         private TextBox txtTimKiem;
         private Label label4;
         private Button btnTim;
+        private DataGridViewTextBoxColumn ID;
+        private DataGridViewTextBoxColumn HoVaTenNhanVien;
+        private DataGridViewTextBoxColumn HoVaTenKhachHang;
+        private DataGridViewTextBoxColumn NgayLap;
+        private DataGridViewTextBoxColumn TongTienHoaDon;
     }
 }
 //12

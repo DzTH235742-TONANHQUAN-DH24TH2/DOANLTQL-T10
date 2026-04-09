@@ -1,8 +1,9 @@
-﻿using System;
+﻿using QuanLyCuaHangXeMayDien.Data;
+using QuanLyCuaHangXeMayDien.Helpers;
+using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using QuanLyCuaHangXeMayDien.Data;
-using System.Drawing;
 
 namespace QuanLyCuaHangXeMayDien.Forms
 {
@@ -131,6 +132,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                 kh.DiaChi = txtDiaChi.Text.Trim();
                 context.KhachHangs.Add(kh);
                 context.SaveChanges();
+                LichSuHelper.GhiLog("Thêm khách hàng mới: " + kh.HoTen);
                 MessageBox.Show("Thêm khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
@@ -143,6 +145,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     kh.DiaChi = txtDiaChi.Text.Trim();
                     context.KhachHangs.Update(kh);
                     context.SaveChanges();
+                    LichSuHelper.GhiLog("Cập nhật thông tin khách hàng: " + kh.HoTen);
                     MessageBox.Show("Cập nhật thông tin thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -162,6 +165,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     {
                         context.KhachHangs.Remove(kh);
                         context.SaveChanges();
+                        LichSuHelper.GhiLog("Xóa khách hàng: " + kh.HoTen);
                         MessageBox.Show("Đã xóa dữ liệu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         frmKhachHang_Load(sender, e);
                     }

@@ -94,6 +94,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                     nsx.TenNhaSanXuat = txtTenHangXe.Text.Trim();
                     context.NhaSanXuats.Add(nsx);
                     context.SaveChanges();
+                    LichSuHelper.GhiLog("Thêm hãng xe mới: " + nsx.TenNhaSanXuat);
                     MessageBox.Show("Thêm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -104,6 +105,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                         nsx.TenNhaSanXuat = txtTenHangXe.Text.Trim();
                         context.NhaSanXuats.Update(nsx);
                         context.SaveChanges();
+                        LichSuHelper.GhiLog("Cập nhật hãng xe: " + nsx.TenNhaSanXuat);
                         MessageBox.Show("Sửa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
@@ -132,6 +134,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                         {
                             context.NhaSanXuats.Remove(nsx);
                             context.SaveChanges();
+                            LichSuHelper.GhiLog("Xóa hãng xe: " + nsx.TenNhaSanXuat);
                             MessageBox.Show("Đã xóa dữ liệu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             LoadData();
                         }
@@ -149,5 +152,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
             BatTatChucNang(false);
             LoadData();
         }
+
+      
     }
 }

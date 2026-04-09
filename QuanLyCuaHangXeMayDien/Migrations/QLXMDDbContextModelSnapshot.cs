@@ -48,7 +48,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasIndex("XeMayDienID");
 
-                    b.ToTable("ChiTietHoaDons");
+                    b.ToTable("ChiTietHoaDons", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.HoaDon", b =>
@@ -74,7 +74,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasIndex("NhanVienID");
 
-                    b.ToTable("HoaDons");
+                    b.ToTable("HoaDons", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.KhachHang", b =>
@@ -99,7 +99,33 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("KhachHangs");
+                    b.ToTable("KhachHangs", (string)null);
+                });
+
+            modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.LichSu", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("HanhDong")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("NhanVienID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ThoiGian")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("NhanVienID");
+
+                    b.ToTable("LichSu");
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.LoaiXe", b =>
@@ -117,7 +143,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("LoaiXes");
+                    b.ToTable("LoaiXes", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.NhaSanXuat", b =>
@@ -135,7 +161,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("NhaSanXuats");
+                    b.ToTable("NhaSanXuats", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.NhanVien", b =>
@@ -173,7 +199,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("NhanViens");
+                    b.ToTable("NhanViens", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.XeMayDien", b =>
@@ -213,7 +239,7 @@ namespace QuanLyCuaHangXeMayDien.Migrations
 
                     b.HasIndex("NhaSanXuatID");
 
-                    b.ToTable("XeMayDiens");
+                    b.ToTable("XeMayDiens", (string)null);
                 });
 
             modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.ChiTietHoaDon", b =>
@@ -250,6 +276,17 @@ namespace QuanLyCuaHangXeMayDien.Migrations
                         .IsRequired();
 
                     b.Navigation("KhachHang");
+
+                    b.Navigation("NhanVien");
+                });
+
+            modelBuilder.Entity("QuanLyCuaHangXeMayDien.Data.LichSu", b =>
+                {
+                    b.HasOne("QuanLyCuaHangXeMayDien.Data.NhanVien", "NhanVien")
+                        .WithMany()
+                        .HasForeignKey("NhanVienID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("NhanVien");
                 });

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace QuanLyCuaHangXeMayDien
 {
     internal static class Program
@@ -12,6 +14,9 @@ namespace QuanLyCuaHangXeMayDien
             // see https://aka.ms/applicationconfiguration.
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            CultureInfo culture = new CultureInfo("vi-VN");
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
             Application.Run(new QuanLyCuaHangXeMayDien.Forms.frmMain());
         }
     }

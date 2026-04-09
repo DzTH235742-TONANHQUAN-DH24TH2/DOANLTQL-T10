@@ -119,6 +119,7 @@ namespace QuanLyCuaHangXeMayDien.Forms
                         {
                             context.LoaiXes.Remove(lsp);
                             context.SaveChanges();
+
                             MessageBox.Show("Đã xóa dữ liệu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             LoadData();
                         }

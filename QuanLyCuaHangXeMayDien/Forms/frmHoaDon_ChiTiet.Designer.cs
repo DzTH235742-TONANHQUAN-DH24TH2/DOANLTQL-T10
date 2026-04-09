@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnThemKhachHang = new Button();
             txtGhiChuHoaDon = new TextBox();
             label3 = new Label();
             label2 = new Label();
@@ -61,6 +62,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnThemKhachHang);
             groupBox1.Controls.Add(txtGhiChuHoaDon);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
@@ -70,16 +72,35 @@
             groupBox1.Dock = DockStyle.Top;
             groupBox1.Location = new Point(0, 0);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(814, 143);
+            groupBox1.Size = new Size(1010, 135);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông Tin Lập";
+            // 
+            // btnThemKhachHang
+            // 
+            btnThemKhachHang.BackColor = Color.SteelBlue;
+            btnThemKhachHang.Cursor = Cursors.Hand;
+            btnThemKhachHang.FlatAppearance.BorderColor = Color.FromArgb(0, 0, 0, 0);
+            btnThemKhachHang.FlatAppearance.BorderSize = 0;
+            btnThemKhachHang.FlatAppearance.MouseDownBackColor = Color.RoyalBlue;
+            btnThemKhachHang.FlatAppearance.MouseOverBackColor = Color.LightSkyBlue;
+            btnThemKhachHang.FlatStyle = FlatStyle.Flat;
+            btnThemKhachHang.Font = new Font("Segoe UI", 8F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            btnThemKhachHang.ForeColor = SystemColors.ButtonHighlight;
+            btnThemKhachHang.Location = new Point(815, 25);
+            btnThemKhachHang.Name = "btnThemKhachHang";
+            btnThemKhachHang.Size = new Size(160, 43);
+            btnThemKhachHang.TabIndex = 24;
+            btnThemKhachHang.Text = "Thêm Khách Hàng";
+            btnThemKhachHang.UseVisualStyleBackColor = false;
+            btnThemKhachHang.Click += btnThemKhachHang_Click;
             // 
             // txtGhiChuHoaDon
             // 
             txtGhiChuHoaDon.Location = new Point(159, 93);
             txtGhiChuHoaDon.Name = "txtGhiChuHoaDon";
-            txtGhiChuHoaDon.Size = new Size(643, 31);
+            txtGhiChuHoaDon.Size = new Size(816, 31);
             txtGhiChuHoaDon.TabIndex = 4;
             // 
             // label3
@@ -112,9 +133,9 @@
             // cboKhachHang
             // 
             cboKhachHang.FormattingEnabled = true;
-            cboKhachHang.Location = new Point(537, 30);
+            cboKhachHang.Location = new Point(537, 33);
             cboKhachHang.Name = "cboKhachHang";
-            cboKhachHang.Size = new Size(271, 33);
+            cboKhachHang.Size = new Size(262, 33);
             cboKhachHang.TabIndex = 1;
             // 
             // cboNhanVien
@@ -139,9 +160,9 @@
             groupBox2.Controls.Add(cboXe);
             groupBox2.Controls.Add(label4);
             groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Location = new Point(0, 143);
+            groupBox2.Location = new Point(0, 135);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(814, 342);
+            groupBox2.Size = new Size(1010, 350);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Thông Tin Bán";
@@ -323,7 +344,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(814, 485);
+            ClientSize = new Size(1010, 485);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmHoaDon_ChiTiet";
@@ -366,5 +387,6 @@
         private Button btnThem;
         private Button btnXoa;
         private Button btnXacNhan;
+        private Button btnThemKhachHang;
     }
 }
